@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Corporate Registry · Nexus Systems</title>
+<meta name="claude:search" content="Searchable corporate registry of every Nexus Holding LLC company across 15 divisions and 33 countries, with ownership, city, founding year and staff, plus how the group stays legal. Black and gold.">
+<link rel="icon" href="assets/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html"><img src="assets/mark.png" alt=""><b>Nexus Systems</b><span>for Nexus Holding LLC</span></a>
+  <nav class="nav" aria-label="Main"><a href="index.html">Overview</a><a href="commands.html">Commands</a><a href="registry.html" aria-current="page">Registry</a><a href="security.html">Security</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
+  <a class="btn" href="https://discord.com/oauth2/authorize?client_id=1579783016530706486&amp;permissions=8&amp;scope=bot+applications.commands">Add to Discord</a>
+</div></header>
+<style>
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:28px}
+.stats div{background:var(--panel);padding:20px}.stats b{display:block;font:600 clamp(30px,4vw,42px)/1 'Cormorant Garamond',serif;color:var(--gold2)}.stats span{color:var(--mute);font-size:13px}
+@media(max-width:600px){.stats div:last-child{grid-column:1/-1}}
+.filters{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:10px;margin:20px 0}
+.filters input,.filters select{min-height:48px;background:var(--panel);color:var(--ink);border:1px solid var(--line);padding:0 14px;font:inherit;font-size:15px}
+.filters input:focus,.filters select:focus{outline:2px solid var(--gold);outline-offset:1px}
+@media(max-width:760px){.filters{grid-template-columns:1fr 1fr}.filters input{grid-column:1/-1}}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border:1px solid var(--line);color:var(--mute);white-space:nowrap}
+.tag.w{color:var(--gold2);border-color:var(--gold)}.tag.f{color:#e7c27d}
+td small{color:var(--mute);display:block;font-size:12px}
+.pager{display:flex;align-items:center;gap:12px;justify-content:space-between;margin-top:18px;flex-wrap:wrap}
+.pager button{min-height:44px;padding:0 18px;background:transparent;color:var(--gold2);border:1px solid var(--gold);font:inherit;cursor:pointer}
+.pager button:disabled{opacity:.35;cursor:default}
+.legal{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.legal div{background:var(--panel);border:1px solid var(--line);padding:24px}
+.legal h3{font-size:22px}
+</style>
+<section class="band pagehead"><div class="wrap"><h1>Corporate Registry</h1><p>Every company in the Nexus Holding LLC group, from flagship holdings to the local operators that carry other names.</p>
+<div class="stats" id="stats"><div><b id="sTotal">…</b><span>companies</span></div><div><b>15</b><span>divisions</span></div><div><b id="sCountries">…</b><span>countries</span></div><div><b id="sStaff">…</b><span>employees</span></div><div><b id="sFlag">…</b><span>flagship holdings</span></div></div>
+</div></section>
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Search the registry</h2>
+<div class="filters">
+<input id="q" type="search" placeholder="Search by name, city or sector" aria-label="Search">
+<select id="fd" aria-label="Division"><option value="">All divisions</option></select>
+<select id="fc" aria-label="Country"><option value="">All countries</option></select>
+<select id="fo" aria-label="Ownership"><option value="">All ownership</option><option>Wholly owned</option><option>Majority</option><option>Minority stake</option><option>Joint venture</option><option>Trust-held</option><option value="FLAG">Flagship holdings only</option></select>
+</div>
+<p class="mute" id="count" aria-live="polite"></p>
+<div class="scroll"><table class="stack"><thead><tr><th>Registry no.</th><th>Company</th><th>Division</th><th>Location</th><th>Nexus ownership</th><th>Founded</th><th>Staff</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="pager"><button id="prev">Previous</button><span class="mute" id="page"></span><button id="next">Next</button></div>
+</div></section>
+<section class="band" style="background:var(--bg2)"><div class="wrap">
+<h2>How Nexus stays legal</h2>
+<p class="mute">Nexus controls whole markets without owning one brand that controls them. The group is built so no single company crosses the line regulators watch.</p>
+<div class="legal" style="margin-top:24px">
+<div><h3>House of brands</h3><p class="mute">Most companies keep their own names, boards and books. Customers see dozens of competitors; the registry shows one owner.</p></div>
+<div><h3>Minority stakes</h3><p class="mute">Nexus Capital holds 4.9% to 19.9% in hundreds of rivals through index and pension funds. Under 20% stays a passive investment, not control.</p></div>
+<div><h3>Joint ventures</h3><p class="mute">Shared 50/50 companies with partners abroad give access to markets where a foreign owner can't hold a majority.</p></div>
+<div><h3>Regulatory clearance</h3><p class="mute">Every purchase above the filing threshold goes through antitrust review. Where regulators object, Nexus sells a unit and keeps a stake.</p></div>
+<div><h3>Trust-held companies</h3><p class="mute">Sensitive holdings in defense and nuclear sit in independent trusts with cleared boards, as security rules require.</p></div>
+<div><h3>Separate divisions</h3><p class="mute">The 15 divisions report to Nexus Holding but don't share prices, customers or staff, so no division can be accused of fixing a market.</p></div>
+</div>
+<p class="mute" style="margin-top:24px;font-size:13px">Part of the Foscari Family roleplay, set in 2009. Ownership of real-world companies shown here is fictional.</p>
+</div></section>
+<script>
+(async()=>{
+const R=await (await fetch('registry.json')).json(),D=R.divisions,rows=R.rows;
+const CN={US:'United States',UK:'United Kingdom',DE:'Germany',FR:'France',CA:'Canada',JP:'Japan',IT:'Italy',ES:'Spain',NL:'Netherlands',CH:'Switzerland',AU:'Australia',BR:'Brazil',IN:'India',KR:'South Korea',SE:'Sweden',NO:'Norway',DK:'Denmark',FI:'Finland',PL:'Poland',SG:'Singapore',MX:'Mexico',AE:'United Arab Emirates',ZA:'South Africa',IL:'Israel',AT:'Austria',BE:'Belgium',IE:'Ireland',TR:'Turkey',CL:'Chile',NZ:'New Zealand',CN:'China',TW:'Taiwan',RU:'Russia',SA:'Saudi Arabia',HK:'Hong Kong',LU:'Luxembourg',PT:'Portugal',GR:'Greece',CZ:'Czechia',AR:'Argentina',QA:'Qatar',KW:'Kuwait',MY:'Malaysia',ID:'Indonesia',TH:'Thailand',PH:'Philippines',VN:'Vietnam',EG:'Egypt',NG:'Nigeria',CO:'Colombia',PE:'Peru',UA:'Ukraine',HU:'Hungary',RO:'Romania'};
+const cn=c=>CN[c]||c, f=n=>n.toLocaleString('en-US');
+const ccs=[...new Set(rows.map(r=>r[4]))].sort((a,b)=>cn(a).localeCompare(cn(b)));
+$=id=>document.getElementById(id);
+$('sTotal').textContent=f(rows.length);$('sCountries').textContent=ccs.length;$('sFlag').textContent=f(rows.filter(r=>r[10]).length);
+$('sStaff').textContent=(rows.reduce((a,r)=>a+r[9],0)/1e6).toFixed(1)+'M';
+D.forEach((d,i)=>$('fd').add(new Option(d,i)));ccs.forEach(c=>$('fc').add(new Option(cn(c),c)));
+const p=new URLSearchParams(location.search);if(p.get('q'))$('q').value=p.get('q');
+const idx=rows.map(r=>(r[0]+' '+r[1]+' '+r[3]+' '+r[5]+' '+cn(r[4])+' '+D[r[2]]).toLowerCase());
+let page=0,hit=rows;const PS=50,esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function filter(){const q=$('q').value.toLowerCase().trim().split(/\s+/).filter(Boolean),d=$('fd').value,c=$('fc').value,o=$('fo').value;
+hit=rows.filter((r,i)=>(d===''||r[2]==d)&&(!c||r[4]===c)&&(!o||(o==='FLAG'?r[10]:r[6]===o))&&q.every(w=>idx[i].includes(w)));page=0;draw()}
+function draw(){const n=Math.max(1,Math.ceil(hit.length/PS));$('count').textContent=f(hit.length)+' of '+f(rows.length)+' companies';
+$('rows').innerHTML=hit.slice(page*PS,page*PS+PS).map(r=>`<tr><td><code>${r[0]}</code></td><td><b>${esc(r[1])}</b>${r[10]?' <span class="tag f">Flagship</span>':''}<small>${esc(r[3])}</small></td><td>${esc(D[r[2]])}</td><td>${esc(r[5]?r[5]+', ':'')}${esc(cn(r[4]))}</td><td><span class="tag ${r[6]==='Wholly owned'?'w':''}">${r[6]}${r[7]<100?' · '+r[7]+'%':''}</span></td><td>${r[8]}</td><td>${f(r[9])}</td></tr>`).join('')||'<tr><td colspan="7" class="mute">No companies match.</td></tr>';
+$('page').textContent='Page '+(page+1)+' of '+n;$('prev').disabled=page===0;$('next').disabled=page>=n-1}
+['q','fd','fc','fo'].forEach(i=>$(i).addEventListener('input',filter));
+$('prev').onclick=()=>{page--;draw();$('q').scrollIntoView()};$('next').onclick=()=>{page++;draw();$('q').scrollIntoView()};
+filter()})();
+</script>
+<footer class="band foot"><div class="wrap">
+  <a class="brand" href="index.html"><img src="assets/mark.png" alt=""><b>Nexus Systems</b></a>
+  <nav aria-label="Footer"><a href="commands.html">Commands</a><a href="registry.html">Registry</a><a href="security.html">Security</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a></nav>
+  <small>© KepansiTechnologies. Made for Nexus Holding LLC. Not affiliated with Discord Inc.</small>
+</div></footer>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</body>
+</html>
