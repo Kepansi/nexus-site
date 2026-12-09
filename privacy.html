@@ -25,15 +25,18 @@
 <li><b>Discord identifiers.</b> User IDs, usernames, role IDs and channel IDs, which are needed to verify members, apply roles and keep records.</li>
 <li><b>Moderation records.</b> Warnings (reason, issuing moderator, time) and, for quarantined members, the list of roles to restore.</li>
 <li><b>Message content, briefly.</b> New messages are checked in memory for spam and invite links and are not saved by the bot. When a message is edited or deleted, its text is posted to a private staff log channel inside your server.</li>
-<li><b>Connection fingerprint (IP check only).</b> If a server uses the IP check, the verification page turns your IP address into a one-way, salted SHA-256 hash. <b>Your IP address itself is never stored.</b> The hash cannot be reversed into an IP address; it can only be compared with other hashes to spot two accounts on the same connection.</li>
-<li><b>VPN check (optional).</b> If enabled by the server, your IP address is sent to proxycheck.io at the moment you verify, to see whether it belongs to a VPN or proxy. Nothing about the result is stored except whether verification succeeded.</li>
+<li><b>Connection code (IP check only).</b> If a server uses the IP check, the verification page turns your IP address into a one-way, salted SHA-256 hash. <b>Your IP address itself is never stored.</b> The hash cannot be reversed into an IP address; it can only be compared with other hashes to spot two accounts on the same connection. Staff see only a short code made from it, such as NX-7F3A.</li>
+<li><b>Device code (IP check only).</b> Your browser's settings (such as screen size, time zone, language and graphics card) are combined and hashed twice, once in your browser and once on our server. The details themselves are never sent or stored, only the hash. Staff see a short code such as DV-91C2, used to spot two accounts on the same device.</li>
+<li><b>VPN check.</b> At the moment you verify, your IP address is sent to proxycheck.io to see whether it belongs to a VPN, proxy or high-risk network. The IP is not stored; only the result (for example "VPN" or a risk score) is kept with your verification record.</li>
+<li><b>Bot checks.</b> The page asks your browser to solve a short puzzle, has you hold a button, and checks whether the browser is automated. None of this is stored except a yes or no.</li>
+<li><b>Verification record.</b> Staff can see your two codes, when you verified, any warning flags (such as a new account or a default avatar), a risk level, and any other accounts that share your codes.</li>
 <li><b>Game data.</b> Company statistics and incident history, which are not linked to anyone except the user ID of whoever resolved an incident.</li>
 </ul>
 <h2>Why we collect it</h2>
 <p>To protect the server from raids, spam and alternate accounts, to let staff moderate it, and to run the roleplay incident system. We do not sell, rent or share data, and we do not use it for advertising.</p>
 <h2>How long we keep it</h2>
 <ul>
-<li>Connection fingerprints are deleted automatically after 90 days.</li>
+<li>Connection and device codes are deleted automatically after 90 days.</li>
 <li>Warnings are kept until a moderator clears them.</li>
 <li>Quarantine records are deleted when the member is released.</li>
 <li>Log messages stay in your server's private channels until staff delete them.</li>
@@ -43,7 +46,7 @@
 <h2>Your choices</h2>
 <ul>
 <li>You can leave the server at any time. Records about you stay until they expire or staff remove them.</li>
-<li>To ask for your records to be deleted, contact the server's Executive Office through Discord. We will remove your warnings and fingerprint within 30 days, unless they are needed to deal with an active security issue.</li>
+<li>To ask for your records to be deleted, contact the server's Executive Office through Discord. We will remove your warnings, codes and verification record within 30 days, unless they are needed to deal with an active security issue.</li>
 <li>If you prefer not to use the IP check, ask staff to verify you by hand.</li>
 </ul>
 <h2>Children</h2>
