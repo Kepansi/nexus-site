@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Privacy Policy · Nexus Systems</title>
+<meta name="claude:search" content="Privacy policy for the Nexus Systems Discord bot: what it collects, including Discord IDs, moderation records and a salted one-way fingerprint for IP verification, why, how long it is kept, and how to ask for deletion. Plain readable legal page.">
+<link rel="icon" href="assets/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html"><img src="assets/mark.png" alt=""><b>Nexus Systems</b><span>for Nexus Holding LLC</span></a>
+  <nav class="nav" aria-label="Main"><a href="index.html">Overview</a><a href="commands.html">Commands</a><a href="security.html">Security</a><a href="privacy.html" aria-current="page">Privacy</a><a href="terms.html">Terms</a></nav>
+  <a class="btn" href="https://discord.com/oauth2/authorize?client_id=1579783016530706486&amp;permissions=8&amp;scope=bot+applications.commands">Add to Discord</a>
+</div></header>
+<section class="band pagehead"><div class="wrap"><h1>Privacy Policy</h1><p>What Nexus Systems collects, why, and for how long.</p></div></section>
+<section class="band"><div class="doc">
+<p class="mute">Effective December 8, 2026</p>
+<p>This policy explains what the Nexus Systems Discord bot ("the bot") collects in servers where it is installed, why, and how long it is kept. The bot is run by the operators of the Nexus Holding LLC Discord server.</p>
+<h2>What we collect</h2>
+<ul>
+<li><b>Discord identifiers.</b> User IDs, usernames, role IDs and channel IDs, which are needed to verify members, apply roles and keep records.</li>
+<li><b>Moderation records.</b> Warnings (reason, issuing moderator, time) and, for quarantined members, the list of roles to restore.</li>
+<li><b>Message content, briefly.</b> New messages are checked in memory for spam and invite links and are not saved by the bot. When a message is edited or deleted, its text is posted to a private staff log channel inside your server.</li>
+<li><b>Connection fingerprint (IP check only).</b> If a server uses the IP check, the verification page turns your IP address into a one-way, salted SHA-256 hash. <b>Your IP address itself is never stored.</b> The hash cannot be reversed into an IP address; it can only be compared with other hashes to spot two accounts on the same connection.</li>
+<li><b>VPN check (optional).</b> If enabled by the server, your IP address is sent to proxycheck.io at the moment you verify, to see whether it belongs to a VPN or proxy. Nothing about the result is stored except whether verification succeeded.</li>
+<li><b>Game data.</b> Company statistics and incident history, which are not linked to anyone except the user ID of whoever resolved an incident.</li>
+</ul>
+<h2>Why we collect it</h2>
+<p>To protect the server from raids, spam and alternate accounts, to let staff moderate it, and to run the roleplay incident system. We do not sell, rent or share data, and we do not use it for advertising.</p>
+<h2>How long we keep it</h2>
+<ul>
+<li>Connection fingerprints are deleted automatically after 90 days.</li>
+<li>Warnings are kept until a moderator clears them.</li>
+<li>Quarantine records are deleted when the member is released.</li>
+<li>Log messages stay in your server's private channels until staff delete them.</li>
+</ul>
+<h2>Where it is stored</h2>
+<p>Records are kept in a file on the server that hosts the bot, and log messages are kept in Discord. Data sent to Discord is also covered by <a href="https://discord.com/privacy">Discord's Privacy Policy</a>.</p>
+<h2>Your choices</h2>
+<ul>
+<li>You can leave the server at any time. Records about you stay until they expire or staff remove them.</li>
+<li>To ask for your records to be deleted, contact the server's Executive Office through Discord. We will remove your warnings and fingerprint within 30 days, unless they are needed to deal with an active security issue.</li>
+<li>If you prefer not to use the IP check, ask staff to verify you by hand.</li>
+</ul>
+<h2>Children</h2>
+<p>Discord requires users to be at least 13, or older where local law requires it. The bot is not meant for anyone under that age.</p>
+<h2>Changes</h2>
+<p>If this policy changes, the effective date above will be updated and the change announced in the server.</p>
+</div></section>
+<footer class="band foot"><div class="wrap">
+  <a class="brand" href="index.html"><img src="assets/mark.png" alt=""><b>Nexus Systems</b></a>
+  <nav aria-label="Footer"><a href="commands.html">Commands</a><a href="security.html">Security</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a></nav>
+  <small>© KepansiTechnologies. Made for Nexus Holding LLC. Not affiliated with Discord Inc.</small>
+</div></footer>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</body>
+</html>

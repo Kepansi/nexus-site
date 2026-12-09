@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Security · Nexus Systems</title>
+<meta name="claude:search" content="How the Nexus Systems Discord bot protects the Nexus Holding LLC server: raid detection, account age gate, anti-spam, invite filter, anti-nuke, verification by quick check or IP fingerprint, and private log channels. Ruled tables in black and gold.">
+<link rel="icon" href="assets/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html"><img src="assets/mark.png" alt=""><b>Nexus Systems</b><span>for Nexus Holding LLC</span></a>
+  <nav class="nav" aria-label="Main"><a href="index.html">Overview</a><a href="commands.html">Commands</a><a href="security.html" aria-current="page">Security</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
+  <a class="btn" href="https://discord.com/oauth2/authorize?client_id=1579783016530706486&amp;permissions=8&amp;scope=bot+applications.commands">Add to Discord</a>
+</div></header>
+<section class="band pagehead"><div class="wrap"><h1>Security</h1><p>What Nexus Systems watches for, and what it does when it finds it.</p></div></section>
+<section class="band"><div class="wrap"><h2>Automatic protection</h2><div class="scroll"><table class="stack"><thead><tr><th>Protection</th><th>Triggers when</th><th>Response</th></tr></thead><tbody><tr><td>Raid detection</td><td>8 joins within 30 seconds</td><td>Server lockdown for 15 minutes; members who join during it are quarantined.</td></tr><tr><td>Account age</td><td>Account younger than 7 days</td><td>Quarantined on join, then reviewed by staff.</td></tr><tr><td>Message flood</td><td>6 messages within 5 seconds</td><td>Message deleted and a 10-minute timeout.</td></tr><tr><td>Repeated messages</td><td>The same message 4 times in a row</td><td>Message deleted and a 10-minute timeout.</td></tr><tr><td>Mass mentions</td><td>6 or more mentions in one message</td><td>Message deleted and a 10-minute timeout.</td></tr><tr><td>Invite links</td><td>A discord.gg or invite link from non-staff</td><td>Message deleted and logged.</td></tr><tr><td>Anti-nuke</td><td>3 channel or role deletions, or 3 bans, within 20 seconds by one member</td><td>All of that member's roles removed; Security alerted.</td></tr><tr><td>Alternate accounts</td><td>IP check matches another member</td><td>Quarantined as a possible alternate account; Security alerted.</td></tr></tbody></table></div><p class="mute" style="margin-top:18px">Staff are exempt from the spam and invite filters. Server owners can change every limit.</p>
+<h2 style="margin-top:1.4em">Verification</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px">
+<div style="background:var(--panel);border:1px solid var(--line);padding:24px"><h3>Quick check</h3><p class="mute">Press <b>Accept &amp; Enter</b> in #verify and answer a short sum. It stops automated accounts and needs no website.</p></div>
+<div style="background:var(--panel);border:1px solid var(--line);padding:24px"><h3>IP check</h3><p class="mute">Press <b>Accept &amp; Enter</b> to get a private link that works once, for 10 minutes. The page creates a one-way fingerprint of your connection. If another member already has the same fingerprint, your account is held for review. VPNs and proxies may be refused.</p></div>
+</div>
+<h2 style="margin-top:1.4em">Logs</h2>
+<p class="mute">Two private channels keep a record that only officers can see. <b>#security-logs</b> holds raids, lockdowns, quarantines, alternate-account alerts and anti-nuke events. <b>#mod-logs</b> holds joins, leaves, verifications, edited and deleted messages, role changes, warnings, timeouts, kicks and bans.</p>
+</div></section>
+<footer class="band foot"><div class="wrap">
+  <a class="brand" href="index.html"><img src="assets/mark.png" alt=""><b>Nexus Systems</b></a>
+  <nav aria-label="Footer"><a href="commands.html">Commands</a><a href="security.html">Security</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a></nav>
+  <small>© KepansiTechnologies. Made for Nexus Holding LLC. Not affiliated with Discord Inc.</small>
+</div></footer>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</body>
+</html>

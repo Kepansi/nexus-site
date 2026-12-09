@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nexus Systems</title>
+<meta name="claude:search" content="Website for Nexus Systems, a Discord bot that builds the Nexus Holding LLC server, guards it with anti-raid and verification tools, and runs random corporate incidents for roleplay. Black and gold corporate design with a live incident card, feature sections, commands, privacy policy and terms.">
+<meta name="description" content="Nexus Systems builds, guards and runs the Nexus Holding LLC Discord server.">
+<meta property="og:title" content="Nexus Systems">
+<meta property="og:description" content="Server builder, security and live incidents for Nexus Holding LLC.">
+<meta property="og:image" content="assets/og.jpg">
+<link rel="icon" href="assets/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html"><img src="assets/mark.png" alt=""><b>Nexus Systems</b><span>for Nexus Holding LLC</span></a>
+  <nav class="nav" aria-label="Main">
+    <a href="index.html" aria-current="page">Overview</a><a href="commands.html">Commands</a><a href="security.html">Security</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a>
+  </nav>
+  <a class="btn" href="https://discord.com/oauth2/authorize?client_id=1579783016530706486&permissions=8&scope=bot+applications.commands">Add to Discord</a>
+</div></header>
+
+<style>
+.hero{background:radial-gradient(ellipse at 50% 120%,#3a2c18 0%,transparent 55%),radial-gradient(ellipse at 0% 0%,#1c160d 0%,transparent 50%),var(--bg);border-bottom:1px solid var(--line);overflow:hidden}
+:root[data-theme=light] .hero{background:radial-gradient(ellipse at 50% 120%,#e6d3b0 0%,transparent 55%),var(--bg)}
+.hero .intro{text-align:center;max-width:760px;margin:0 auto 40px}
+.hero .intro p{margin:0 auto 26px;font-size:18px;color:var(--mute)}
+.hero .ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.console{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;max-width:1080px;margin:0 auto}
+.radar{position:absolute;inset:-60px -40px;z-index:0;pointer-events:none;opacity:.55}
+.card{position:relative;z-index:1;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--red);padding:20px 22px;box-shadow:0 30px 60px -30px #000}
+.card.ok{border-left-color:var(--green)}.card.gold{border-left-color:var(--gold)}
+.card .who{display:flex;align-items:center;gap:10px;font-size:14px;margin-bottom:12px}
+.card .who img{width:30px;height:30px;border-radius:50%}
+.card .who b{color:var(--gold2)}.tag{font-size:11px;background:#5865f2;color:#fff;padding:1px 5px;border-radius:3px;font-weight:600}
+.card h3{font-size:24px;margin:.1em 0 .35em}
+.card p{font-size:15px;color:var(--mute);margin:0 0 14px}
+.meta{display:flex;gap:28px;font-size:13px;margin-bottom:16px;flex-wrap:wrap}.meta b{display:block;color:var(--ink);font-weight:600;font-size:14px}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opts button{font:500 14px Montserrat,sans-serif;color:var(--ink);background:#ffffff10;border:1px solid #ffffff1f;padding:10px 14px;min-height:44px;cursor:pointer;transition:background .2s}
+.opts button:hover{background:#d6b27826}
+.result{margin-top:14px;font-size:14px;border-top:1px solid var(--line);padding-top:12px;display:none}
+.result.on{display:block}
+.side{display:grid;gap:18px;align-content:start}
+.log{font-size:13px;list-style:none;margin:0;padding:0}
+.log li{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid var(--line)}
+.log li span{color:var(--mute);flex:none;width:44px}
+@media(max-width:760px){.console{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band hero">
+  <div class="wrap">
+    <div class="intro">
+      <h1>The bot that runs the Nexus server</h1>
+      <p>Nexus Systems builds the Nexus Holding LLC Discord in one command, keeps raiders and alternate accounts out, and hands your staff live corporate crises to resolve.</p>
+      <div class="ctas">
+        <a class="btn" href="https://discord.com/oauth2/authorize?client_id=1579783016530706486&permissions=8&scope=bot+applications.commands">Add to Discord</a>
+        <a class="btn ghost" href="commands.html">See all commands</a>
+      </div>
+    </div>
+
+    <div class="console">
+      <svg class="radar" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs><radialGradient id="rg"><stop offset="0" stop-color="#d6b278" stop-opacity=".35"/><stop offset="1" stop-color="#d6b278" stop-opacity="0"/></radialGradient></defs>
+        <circle cx="400" cy="250" r="240" fill="url(#rg)"/>
+        <g fill="none" stroke="#d6b278" stroke-opacity=".35"><circle cx="400" cy="250" r="80"/><circle cx="400" cy="250" r="160"/><circle cx="400" cy="250" r="240"/><circle cx="400" cy="250" r="320"/>
+        <path d="M400 0V500M0 250H800"/></g>
+      </svg>
+
+      <article class="card" id="demo">
+        <div class="who"><img src="assets/icon.png" alt=""><b>Nexus Systems</b><span class="tag">APP</span><span class="mute">in #incidents</span></div>
+        <h3>🚨 Hard landing at O'Hare</h3>
+        <p>A Nexus-built regional jet suffered a hard landing in crosswinds. No deaths, three injured. Cameras are already at the gate.</p>
+        <div class="meta"><div><span class="mute">Severity</span><b>Critical</b></div><div><span class="mute">Division</span><b>Aerospace</b></div><div><span class="mute">Respond within</span><b>90 minutes</b></div></div>
+        <div class="opts" role="group" aria-label="Choose a response">
+          <button data-o="0">🛬 Ground the fleet · 80%</button><button data-o="1">🌪 Blame the weather · 45%</button><button data-o="2">💼 Settle privately · 65%</button>
+        </div>
+        <div class="result" id="result" aria-live="polite"></div>
+      </article>
+
+      <div class="side">
+        <article class="card ok">
+          <div class="who"><img src="assets/icon.png" alt=""><b>Nexus Systems</b><span class="tag">APP</span></div>
+          <h3>🔑 Member verified</h3>
+          <p>Passed the IP check. Account is 2 years old. Verified Guest role granted.</p>
+        </article>
+        <article class="card gold">
+          <div class="who"><b>#security-logs</b></div>
+          <ul class="log">
+            <li><span>01:12</span>Spam stopped, 10-minute timeout</li>
+            <li><span>01:09</span>New account quarantined (2 days old)</li>
+            <li><span>00:58</span>Invite link removed in #lobby</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+    <p class="mute" style="text-align:center;font-size:13px;margin:22px auto 0">A demo of what members see. Try a response above.</p>
+  </div>
+</section>
+
+<style>
+.stats{background:var(--bg2);border-bottom:1px solid var(--line);padding-block:34px}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;text-align:center}
+.stats b{display:block;font-variant-numeric:lining-nums;font-family:'Cormorant Garamond',serif;font-size:clamp(36px,5vw,52px);color:var(--gold2);line-height:1}
+.stats span{font-size:14px;color:var(--mute)}
+@media(max-width:600px){.stats .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="stats"><div class="wrap">
+  <div><b>46</b><span>roles, ranks &amp; divisions</span></div>
+  <div><b>49</b><span>channels with permissions</span></div>
+  <div><b>207</b><span>live incident scenarios</span></div>
+  <div><b>1</b><span>command to build it all</span></div>
+</div></section>
+
+<style>
+.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start;padding-block:clamp(28px,4vw,48px);border-bottom:1px solid var(--line)}
+.feat:last-child{border-bottom:0}
+.feat ul{margin:0;padding:0;list-style:none}
+.feat li{padding:12px 0;border-bottom:1px solid var(--line);display:flex;gap:14px}
+.feat li b{color:var(--gold2);flex:none;width:9.5em;font-weight:600}
+@media(max-width:760px){.feat{grid-template-columns:minmax(0,1fr)}.feat li{flex-direction:column;gap:2px}.feat li b{width:auto}}
+</style>
+<section class="band"><div class="wrap">
+  <div class="feat">
+    <div><h2>Build the whole server with /setup</h2><p class="mute">Roles, categories, channels and every permission, set up the way a real company would run them. Run it again anytime to repair or update; it never duplicates anything.</p></div>
+    <ul>
+      <li><b>Chain of command</b>Chairman, CEO and four officers, the Board, Executive Office, Directors, Management, Supervisors, Employees and Interns.</li>
+      <li><b>Fifteen divisions</b>From Aerospace and Defense to Nexus Capital asset management, Pharma, Telecom, Natural Resources and Hospitality, each with a private channel.</li>
+      <li><b>Branded embeds</b>Welcome, code of conduct, leadership and more, with gold banners and the Nexus film.</li>
+      <li><b>Fancy lettering</b>Every role, channel and embed in 𝑵𝒆𝒙𝒖𝒔 bold italic type.</li>
+    </ul>
+  </div>
+  <div class="feat">
+    <div><h2>Guard it around the clock</h2><p class="mute">Security runs on its own and reports everything to private log channels, so officers see what happened and why.</p></div>
+    <ul>
+      <li><b>Raid detection</b>A flood of joins puts the server in lockdown and quarantines the new arrivals.</li>
+      <li><b>Account age gate</b>Accounts under 7 days old are held for review.</li>
+      <li><b>Anti-spam</b>Message floods, repeats, mass mentions and invite links are removed, with an automatic timeout.</li>
+      <li><b>Anti-nuke</b>Anyone mass-deleting channels or roles loses their roles instantly.</li>
+    </ul>
+  </div>
+  <div class="feat">
+    <div><h2>Verify every member</h2><p class="mute">New members see only the reception until they verify. Choose the quick check or the IP check.</p></div>
+    <ul>
+      <li><b>Quick check</b>A simple question in Discord that stops automated accounts.</li>
+      <li><b>IP check</b>A one-time link to a Nexus page that spots a second account on the same connection and holds it for review.</li>
+      <li><b>Privacy first</b>IP addresses are never stored. Only a one-way fingerprint is kept, for 90 days. <a href="privacy.html">Read the policy</a>.</li>
+    </ul>
+  </div>
+  <div class="feat">
+    <div><h2>Run the company</h2><p class="mute">Every few hours a crisis lands in #incidents and pings the right division. What your staff choose moves the company's standing.</p></div>
+    <ul>
+      <li><b>207 scenarios</b>Market crashes, hostile takeovers, reactor alarms, pipeline leaks, data breaches and more, with random cities, rivals and amounts each time.</li>
+      <li><b>Visible odds</b>Every option shows its success chance and what you win or lose. Rank and division add bonuses, and the result shows the roll.</li>
+      <li><b>Real stakes</b>Each choice moves reputation, public scrutiny, share price and cash reserves. Check them with <code>/status</code>.</li>
+      <li><b>Rank matters</b>Critical incidents need a Director, Security Command or an executive.</li>
+    </ul>
+  </div>
+</div></section>
+
+<style>
+.steps{background:var(--bg2);border-block:1px solid var(--line)}
+.steps ol{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;counter-reset:s}
+.steps li{background:var(--panel);border:1px solid var(--line);padding:24px;counter-increment:s}
+.steps li::before{content:counter(s);display:block;font-family:'Cormorant Garamond',serif;font-size:40px;color:var(--gold2);line-height:1;margin-bottom:10px}
+.steps h3{font-size:22px}
+.steps p{font-size:15px;color:var(--mute);margin:0}
+@media(max-width:760px){.steps ol{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band steps"><div class="wrap">
+  <h2>Up and running in three steps</h2>
+  <ol>
+    <li><h3>Add the bot</h3><p>Use <b>Add to Discord</b> and pick your server, then drag the Nexus Systems role to the top of the role list.</p></li>
+    <li><h3>Run /setup</h3><p>Type <code>/setup</code> in any channel. The build takes a few minutes and the full log lands in #bot-logs.</p></li>
+    <li><h3>Assign your staff</h3><p>Give each member a rank and a division, such as Nexus Employee plus Aerospace Division.</p></li>
+  </ol>
+</div></section>
+
+<section class="band" style="text-align:center"><div class="wrap">
+  <h2>Bring Nexus Systems online</h2>
+  <p class="mute" style="margin:0 auto 26px">Free to add. Needs Administrator so it can create roles, channels and permissions.</p>
+  <a class="btn" href="https://discord.com/oauth2/authorize?client_id=1579783016530706486&permissions=8&scope=bot+applications.commands">Add to Discord</a>
+</div></section>
+
+<footer class="band foot"><div class="wrap">
+  <a class="brand" href="index.html"><img src="assets/mark.png" alt=""><b>Nexus Systems</b></a>
+  <nav aria-label="Footer"><a href="commands.html">Commands</a><a href="security.html">Security</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a></nav>
+  <small>© KepansiTechnologies. Made for Nexus Holding LLC. Not affiliated with Discord Inc.</small>
+</div></footer>
+
+<script>
+{
+  const outcomes = [
+    ['ok', 'Success', 'The voluntary grounding is praised as responsible. A software fix ships within the week.', 'Reputation +4 · Scrutiny −3 · Shares −1.5% · Cash −$0.4B'],
+    ['bad', 'Failure', 'A leaked maintenance memo contradicts Nexus. The press smells blood.', 'Reputation −7 · Scrutiny +9 · Shares −5%'],
+    ['ok', 'Success', 'Families sign quietly. Nothing reaches court.', 'Scrutiny −2 · Cash −$0.2B'],
+  ];
+  const card = document.getElementById('demo'), out = document.getElementById('result');
+  card.querySelectorAll('.opts button').forEach((b) => b.addEventListener('click', () => {
+    const [kind, title, text, fx] = outcomes[+b.dataset.o];
+    out.innerHTML = '<b style="color:var(--' + (kind === 'ok' ? 'green' : 'red') + ')">Outcome: ' + title + '</b><br>' + text + '<br><span class="mute">' + fx + '</span>';
+    out.classList.add('on');
+    card.style.borderLeftColor = kind === 'ok' ? 'var(--green)' : '#7a2a2a';
+  }));
+}
+</script>
+</body>
+</html>
